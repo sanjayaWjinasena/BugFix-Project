@@ -51,9 +51,9 @@ class ProjectTask(models.Model):
     repair_image_02 = fields.Binary()
     repair_reason = fields.Many2many(
         "repair_reason",
-        "project_task_x_studio_repair_reason_rel",
+        "project_task_repair_reason_rel",
         "project_id",
-        "x_repair_reason_id",
+        "repair_reason_id",
     )
     starting_date = fields.Datetime()
     valid_confirm2_so = fields.Boolean(
