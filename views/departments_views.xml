@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- 11 act_windows ports for BugFix-Project (auto-generated from Clear-DB snapshot) -->
+  <record id="action_departments" model="ir.actions.act_window">
+    <field name="name">Departments</field>
+    <field name="res_model">departments</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <record id="view_departments_form" model="ir.ui.view">
+    <field name="name">Default form view for departments</field>
+    <field name="model">departments</field>
+    <field name="key">studio_customization.default_form_view_fo_bd8d3ada-46a1-4fd3-9469-e13371fb5db3</field>
+    <field name="type">form</field>
+    <field name="priority">16</field>
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+      <form>
+        <header/>
+        <sheet string="Departments">
+          <widget name="web_ribbon" text="Archived" bg_color="bg-danger" invisible="active == True"/>
+          <field name="active" invisible="1"/>
+          <div class="oe_title">
+                      <h1>
+                          <field name="name" required="1" placeholder="Name..."/>
+                      </h1>
+                  </div>
+          <group name="studio_group_63a97d">
+            <group name="studio_group_63a97d_left">
+              <field name="user_id" widget="many2one_avatar_user"/>
+            </group>
+            <group name="studio_group_63a97d_right"/>
+          </group>
+        </sheet>
+        
+      </form>
+    </field>
+  </record>
+  <record id="view_departments_list" model="ir.ui.view">
+    <field name="name">Default list view for departments</field>
+    <field name="model">departments</field>
+    <field name="key">studio_customization.default_list_view_fo_a3146a55-ec15-4748-b6e8-4e6005b08549</field>
+    <field name="type">tree</field>
+    <field name="priority">16</field>
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="sequence" widget="handle"/>
+        <field name="name"/>
+        <field name="user_id" widget="many2one_avatar_user"/>
+      </tree>
+    </field>
+  </record>
+  <record id="view_departments_search" model="ir.ui.view">
+    <field name="name">Default search view for departments</field>
+    <field name="model">departments</field>
+    <field name="key">studio_customization.default_search_view__8ffb2001-1b7c-4a47-a326-117b4137bb47</field>
+    <field name="type">search</field>
+    <field name="priority">16</field>
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="user_id"/>
+        <filter string="My Departments" name="my_departments" domain="[['user_id', '=', uid]]"/>
+        <separator/>
+        <filter string="Archived" name="archived_departments" domain="[['active', '=', False]]"/>
+        <separator/>
+        <filter name="groupby_x_user" string="Responsible" context="{'group_by': 'user_id'}" domain="[]"/>
+      </search>
+    </field>
+  </record>
+  <record id="view_default_form_view_for_departments_inherit" model="ir.ui.view">
+    <field name="name">Odoo Studio: Default form view for departments customization</field>
+    <field name="model">departments</field>
+    <field name="inherit_id" ref="BugFix-Project.view_departments_form"/>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='user_id']" position="before">
+          <field name="code" string="Code"/>
+          <field name="description" string="Description"/>
+        </xpath>
+      </data>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="aw_f4_project_project_project_project" model="ir.actions.act_window">
+    <field name="name">project.project</field>
+    <field name="res_model">project.project</field>
+    <field name="view_mode">kanban,tree,form,gantt</field>
+  </record>
+  <record id="aw_f4_project_project_projects_project_project" model="ir.actions.act_window">
+    <field name="name">Projects (project.project)</field>
+    <field name="res_model">project.project</field>
+    <field name="view_mode">kanban,tree,form,gantt</field>
+  </record>
+  <record id="action_project_project" model="ir.actions.act_window">
+    <field name="name">project.project</field>
+    <field name="res_model">project.project</field>
+    <field name="view_mode">kanban,tree,form,gantt</field>
+  </record>
+  <record id="action_projects_project_project" model="ir.actions.act_window">
+    <field name="name">Projects (project.project)</field>
+    <field name="res_model">project.project</field>
+    <field name="view_mode">kanban,tree,form,gantt</field>
+  </record>
+  <record id="view_project_project_gantt_2" model="ir.ui.view">
+    <field name="name">Default gantt view for project.project</field>
+    <field name="model">project.project</field>
+    <field name="key">studio_customization.default_gantt_view_f_fe6aa571-bf0f-4a65-9eba-73ad101e85fc</field>
+    <field name="type">gantt</field>
+    <field name="priority">16</field>
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+      <gantt date_start="create_date" date_stop="create_date" string="Default gantt view for project.project"/>
+    </field>
+  </record>
+  <record id="view_project_project_form_inherit" model="ir.ui.view">
+    <field name="name">Odoo Studio: project.project.form customization</field>
+    <field name="model">project.project</field>
+    <field name="inherit_id" ref="project.edit_project"/>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//button[@name='action_view_tasks']" position="after">
+          <!-- STRIPPED unresolved action 2115 --><!-- STRIPPED unresolved action 2120 --><!-- STRIPPED unresolved action 2195 --><!-- STRIPPED unresolved studio_customization xmlid: studio_customization.cash_advance_bills_ede337ef-cba8-47a0-b --><!-- STRIPPED unresolved studio_customization xmlid: studio_customization.issued_cash_advances_9a201d06-6a75-465b --><!-- STRIPPED unresolved studio_customization xmlid: studio_customization.settled_cash_advance_b5700826-59c1-42b3 --><!-- STRIPPED unresolved studio_customization xmlid: studio_customization.all_journal_items_0de818f4-cc57-49cc-87 --></xpath>
+        <xpath expr="//field[@name='allocated_hours']" position="after">
+          <field name="activity_user_id"/>
+          <field name="project_group" string="Project Group"/>
+          <field name="quotation_type" string="Quotation Type"/>
+          <field name="valid_gm" string="Valid GM" force_save="True" readonly="1" invisible="1"/>
+          <field name="repair_project"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]" position="inside">
+          <page string="Project Related Documents" name="studio_page_Q8cy1">
+            <group name="studio_group_Q8cy1">
+              <group name="studio_group_Q8cy1_left" string="Documents">
+                <field widget="binary" name="document_1" string="Document 1"/>
+                <field widget="binary" name="document_2" string="Document 2"/>
+                <field widget="binary" name="document_3" string="Document 3"/>
+              </group>
+              <group name="studio_group_Q8cy1_right" string="Images">
+                <field widget="tablet_image" name="image_1" string="Image 1"/>
+                <field widget="tablet_image" name="image_2" string="Image 2"/>
+                <field widget="tablet_image" name="image_3" string="Image 3"/>
+              </group>
+            </group>
+          </page>
+        </xpath>
+      </data>
+    </field>
+  </record>
+  <record id="view_project_project_tree_inherit" model="ir.ui.view">
+    <field name="name">Odoo Studio: project.project.tree customization</field>
+    <field name="model">project.project</field>
+    <field name="inherit_id" ref="project.view_project"/>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='stage_id']" position="after">
+          <field name="id" optional="show"/>
+        </xpath>
+      </data>
+    </field>
+  </record>
+  <record id="action_project_project_2" model="ir.actions.act_window">
+    <field name="name">project.project</field>
+    <field name="res_model">project.project</field>
+    <field name="view_mode">kanban,tree,form,gantt</field>
+  </record>
+  <record id="action_projects_project_project_2" model="ir.actions.act_window">
+    <field name="name">Projects (project.project)</field>
+    <field name="res_model">project.project</field>
+    <field name="view_mode">kanban,tree,form,gantt</field>
+  </record>
+    <record id="view_project_project_form_button" model="ir.ui.view">
+      <field name="name">Odoo Studio: project.project.form-button</field>
+      <field name="model">project.project</field>
+      <field name="type">form</field>
+      <field name="priority">99</field>
+      <field name="inherit_id" ref="project.edit_project"/>
+      <field name="mode">extension</field>
+      <field name="arch" type="xml">
+        <data>
+    <xpath expr="//header/button[@name='%(project.project_share_wizard_action)d'][2]" position="after">
+      <!-- STRIPPED action button aid=2119 unresolvable -->
+    </xpath>
+    
+    <!-- STRIPPED xpath: numeric button ref unresolvable -->
+    
+    <!-- STRIPPED xpath: numeric button ref unresolvable -->
+    
+    <!-- STRIPPED xpath: numeric button ref unresolvable -->
+    
+  </data>
+      </field>
+    </record>
+    <record id="view_project_project_gantt" model="ir.ui.view">
+      <field name="name">Default gantt view for project.project</field>
+      <field name="model">project.project</field>
+      <field name="type">gantt</field>
+      <field name="arch" type="xml">
+        <gantt date_start="create_date" date_stop="create_date" string="Default gantt view for project.project"/>
+      </field>
+    </record>
+</odoo>
