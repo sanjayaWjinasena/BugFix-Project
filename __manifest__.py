@@ -1,12 +1,12 @@
-# -*- coding: utf-8 -*-
 {
-    # upgrade-testing branch: data files below are commented out - this branch installs functions only, no data is seeded.
-    'name': 'Jinasena : Module : Project',
-    'version': '17.0.0.0.65',
-    'summary': 'Studio-to-Python port for BugFix-Project',
-    'author': 'Jinasena Agricultural Machinery (Pvt) Ltd.',
-    'category': 'Services/Project',
-    'license': 'LGPL-3',
+    # upgrade-testing branch: data files below are commented out - this branch installs
+    # functions only, no data is seeded.
+    "name": "Jinasena : Module : Project",
+    "version": "17.0.0.0.68",
+    "summary": "Studio-to-Python port for BugFix-Project",
+    "author": "Jinasena Agricultural Machinery (Pvt) Ltd.",
+    "category": "Services/Project",
+    "license": "LGPL-3",
     # Do NOT depend on studio_customization -- Odoo SH does not ship
     # a manifest for it, listing it causes install skip.
     # v0.0.17: hotfix v0.0.16 - permanently skip view 4620.
@@ -21,7 +21,7 @@
     # exists at our application time regardless of our priority.
     # Only alternative: re-parent to 5435 (semantic change - risky).
     # Losing conditional FSM validate button visibility is UX-only.
-    # Now ships 3 views: 2 project.project + 1 x_departments.
+    # Now ships 3 views: 2 project.project + 1 departments.
     # v0.0.16: hotfix v0.0.15 - bump view 4620 priority to 1000.
     # v0.0.15 crashed with:
     #   Element '<xpath expr="//field[@name='fsm_done']">' cannot be
@@ -51,7 +51,7 @@
     # Losing 2 button hides is acceptable vs blocking install; the
     # buttons will remain visible but that's a UX-only degradation.
     # Ships 4 views: project.project form/tree customizations,
-    # project.task form (sale_timesheet inherit), x_departments form.
+    # project.task form (sale_timesheet inherit), departments form.
     # v0.0.14: hotfix v0.0.13 - cross-module xmlid refs stripped.
     # v0.0.13 view 4748 arch had 7 stat-buttons targeting actions
     # pinned to modules that DEPEND ON Project (BugFix-Accounting,
@@ -74,8 +74,8 @@
     # v0.0.13: close remaining Project migration gaps.
     #   Fields (8 gap -> 0):
     #     Added _inherit = ['mail.thread', 'mail.activity.mixin'] to
-    #     x_departments, x_project_category, x_project_category_gro,
-    #     x_project_groups. Odoo auto-creates the 8 activity_* fields
+    #     departments, project_category, project_category_gro,
+    #     project_groups. Odoo auto-creates the 8 activity_* fields
     #     matching CDB.
     #   Views (13/13 -> 18/20 shipped, 2 SKIPPED with all xpaths
     #     unresolvable on target after addon-stack drift):
@@ -83,7 +83,7 @@
     #       - project.project form (Studio button block)
     #       - project.project tree customization
     #       - project.task form customization
-    #       - x_departments form customization
+    #       - departments form customization
     #     * 2 SKIPPED (4895 project.project form-button and
     #       4775 project.task tree - all xpaths dropped by
     #       pre-flight validation against target's composed arch).
@@ -108,51 +108,38 @@
     #     28 verified TRUE dups skipped.
     # New files: data/server_actions_v2.xml + data/window_actions.xml.
     # v0.0.10: added Jinasena_Masterdata_Reporting to depends.
-    # x_sales_report_model.py was _name='x_sales_report_model' (duplicate
+    # sales_report_model.py was _name='sales_report_model' (duplicate
     # "owner" without dep on the real owner Jinasena_Masterdata_Reporting).
     # Same root cause as BugFix-Sales v54: competing _name declarations
-    # caused the registry KeyError on x_studio_journal_items_id.
+    # caused the registry KeyError on journal_items_id.
     # Converted to _inherit; Jinasena_Masterdata_Reporting added here.
-    'depends': ['base_setup', 'project', 'Jinasena_Masterdata_Reporting'],
-    'data': [
-        'data/defaults_final.xml',
-        'views/views_final.xml',
-        'data/window_actions_f4.xml',
-        'data/defaults_f2.xml',
-        'security/ir_model_pins.xml',
-        'security/ir.model.access.csv',
-        'security/removed_handmade_access_rights.xml',
-        'data/server_actions.xml',
-        'data/server_actions_v2.xml',
-        'data/automations.xml',
-        'data/act_windows.xml',
-        'data/window_actions.xml',
-        'views/x_departments_studio_ported.xml',
-        'views/x_project_category_studio_ported.xml',
-        'views/x_project_category_gro_studio_ported.xml',
-        'views/x_project_groups_studio_ported.xml',
-        'views/x_sales_report_model_studio_ported.xml',
-        'views/project_project_studio_ported.xml',
-        'views/project_task_studio_ported.xml',
-        'views/project_update_studio_ported.xml',
-        'views/project_project_stage_studio_ported.xml',
-        'views/studio_ported_7_views.xml',
-        'data/record_rules.xml',
-        'data/server_actions_backlog.xml',
-        'data/window_actions_backlog.xml',
-        'data/mail_templates_from_routing.xml',
-        'data/automations_gap.xml',
-        'data/window_actions_gap.xml',
-        'data/ir_defaults_gap.xml',  # upgrade-testing: form defaults shipped; record-specific ones commented inside
-        'data/ir_defaults_unblocked.xml',  # upgrade-testing: form defaults shipped; record-specific ones commented inside
-        'views/project_project_e_views.xml',
-        'views/project_task_e_views.xml',
-        'views/project_update_e_views.xml',
-        'data/menus_f6.xml',
-        'data/menus_from_routing.xml',
-],
-    'post_init_hook': 'post_init_hook',
-'installable': True,
-    'auto_install': False,
-    'application': True,
+    "depends": ["base_setup", "project", "Jinasena_Masterdata_Reporting"],
+    "data": [
+        "security/ir_model_pins.xml",
+        "security/removed_handmade_access_rights.xml",
+        "security/bugfix_project_security.xml",
+        "security/ir.model.access.csv",
+        "data/defaults_f2.xml",
+        "data/project_task_data.xml",
+        "data/project_project_data.xml",
+        "data/project_update_data.xml",
+        "data/departments_data.xml",
+        "data/project_category_data.xml",
+        "data/project_category_gro_data.xml",
+        "data/project_groups_data.xml",
+        "views/views_final.xml",
+        "views/project_project_views.xml",
+        "views/project_task_views.xml",
+        "views/project_update_views.xml",
+        "views/departments_views.xml",
+        "views/project_category_views.xml",
+        "views/project_groups_views.xml",
+        "views/project_category_gro_views.xml",
+        "views/sales_report_model_views.xml",
+        "views/project_milestone_views.xml",
+        "views/project_project_stage_views.xml",
+        "views/bugfix_project_menus.xml",
+    ],
+    "post_init_hook": "post_init_hook",
+    "application": True,
 }
